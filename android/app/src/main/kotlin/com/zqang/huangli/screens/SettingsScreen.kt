@@ -1,15 +1,21 @@
 package com.zqang.huangli.screens
 
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.dp
 import com.zqang.huangli.design.Board
 import com.zqang.huangli.design.Choice
 import com.zqang.huangli.design.Face
 import com.zqang.huangli.design.Option
 import com.zqang.huangli.design.Note
+import com.zqang.huangli.design.Press
 import com.zqang.huangli.design.Sheet
 import com.zqang.huangli.design.Song
 import com.zqang.huangli.design.StampToggle
+import com.zqang.huangli.design.ink
 import com.zqang.huangli.model.*
 
 /** [from] is the screen below. The slip that goes back has its name. */
@@ -33,6 +39,11 @@ fun SettingsScreen(store: Store, from: Screen, back: () -> Unit) = Board("设置
         Song(t("历法数据来自开源项目 lunar-java。", "Calendar data comes from the open-source project lunar-java."), 17, Face.Regular)
         Song(t("字体由思源宋体（Noto Serif SC）、霞鹜文楷和 Libre Baskerville 改制，按 SIL 开放字体许可证 1.1 使用。",
             "The fonts are made from Noto Serif SC, LXGW WenKai and Libre Baskerville, under the SIL Open Font License 1.1."), 17, Face.Regular)
+        val links = LocalUriHandler.current
+        // A phone without a browser has nothing to open the page.
+        Press({ runCatching { links.openUri("https://github.com/zqang/huangli/blob/main/PRIVACY.md") } }, Modifier.heightIn(min = 48.dp), align = Alignment.CenterStart) {
+            Song(t("隐私政策", "Privacy policy"), 17, Face.Regular, underline = true, color = ink.inkRed)
+        }
         Note(LICENSE)
     }
 }
