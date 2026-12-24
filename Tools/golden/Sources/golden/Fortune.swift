@@ -1,0 +1,1 @@
+../../../../Huangli/Model/Fortune.swift

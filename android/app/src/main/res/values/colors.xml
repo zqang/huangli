@@ -1,0 +1,4 @@
+<resources>
+    <!-- The mean colour of the silk, so the start does not flash. -->
+    <color name="launch">#222F48</color>
+</resources>

@@ -1,0 +1,6 @@
+<resources>
+    <style name="Huangli" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/launch</item>
+        <item name="android:windowSplashScreenBackground">@color/launch</item>
+    </style>
+</resources>

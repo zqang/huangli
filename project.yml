@@ -1,0 +1,59 @@
+# Generate the Xcode project: cd huangli && xcodegen
+name: Huangli
+options:
+  bundleIdPrefix: com.zqang
+  developmentLanguage: zh-Hans
+  deploymentTarget:
+    iOS: "26.0"
+packages:
+  LunarSwift:
+    url: https://github.com/6tail/lunar-swift.git
+    exactVersion: 1.2.0
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+    SWIFT_APPROACHABLE_CONCURRENCY: YES
+    DEVELOPMENT_TEAM: G3Z9NCB98X
+    CODE_SIGN_STYLE: Automatic
+targets:
+  Huangli:
+    type: application
+    platform: iOS
+    sources: [Huangli]
+    dependencies:
+      - package: LunarSwift
+    info:
+      path: Huangli/Info.plist
+      properties:
+        CFBundleDisplayName: 老黄历
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleLocalizations: [zh-Hans, en]
+        UILaunchScreen: { UIColorName: Launch }  # the mean colour of the woven cloth
+        UIStatusBarStyle: UIStatusBarStyleLightContent  # the cloth is always dark, so the clock is always white
+        UIViewControllerBasedStatusBarAppearance: false
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        LSApplicationCategoryType: public.app-category.lifestyle
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.zqang.huangli
+        TARGETED_DEVICE_FAMILY: "1"
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: InkRed
+        ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: YES
+    scheme:
+      testTargets: [HuangliTests]
+  HuangliTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [HuangliTests]
+    dependencies:
+      - target: Huangli
+      - package: LunarSwift
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
