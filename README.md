@@ -10,7 +10,7 @@ A Chinese almanac for Android and iPhone, in the style of an old hand-sewn book.
 - **More**: lucky days for a wedding or a move, lunar birthdays, solar terms and moon blocks.
 
 The app has no account, no advertisements and no server. The Android app asks for no permission. Your birth date stays
-on your phone.
+on your phone. See the [privacy policy](PRIVACY.md).
 
 ## Install on Android
 

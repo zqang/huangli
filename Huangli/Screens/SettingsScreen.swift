@@ -33,6 +33,11 @@ struct SettingsScreen: View {
                 Text(t("运势按你的八字和当天干支推算，同一天的结果不会变。黄历和运势是传统文化，仅供参考，不能代替医疗、法律或理财意见。",
                        "The fortune comes from your birth chart and the day's stem and branch, so one day always gives one result. The almanac and the fortune are tradition. They do not replace medical, legal or financial advice."))
                 Text(t("历法数据来自开源项目 LunarSwift。", "Calendar data comes from the open-source project LunarSwift."))
+                // The App Store asks for this link in the app.
+                Link(destination: URL(string: "https://github.com/zqang/huangli/blob/main/PRIVACY.md")!) {
+                    Text(t("隐私政策", "Privacy policy")).underline().frame(minHeight: 44).contentShape(.rect)
+                }
+                .foregroundStyle(Color.inkRed)
                 Text(Self.license).note().foregroundStyle(Color.inkSoft)
             }
             .sheet()

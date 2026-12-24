@@ -11,3 +11,5 @@ android/local.properties
 *.keystore
 signing.properties
 dist/
+# App Store texts and pictures: local only
+AppStore/
