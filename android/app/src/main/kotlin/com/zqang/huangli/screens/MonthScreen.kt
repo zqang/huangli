@@ -37,6 +37,7 @@ import com.zqang.huangli.design.Song
 import com.zqang.huangli.design.clearAndSetSemanticsLabel
 import com.zqang.huangli.design.frame
 import com.zqang.huangli.design.ink
+import com.zqang.huangli.design.typeScale
 import androidx.compose.ui.text.style.TextAlign
 import com.zqang.huangli.model.*
 import kotlinx.coroutines.launch
@@ -69,13 +70,13 @@ fun MonthScreen(day: Day, today: Day, store: Store, open: (Day) -> Unit) {
 }
 
 @Composable
-private fun MonthGrid(month: Month, today: Day, store: Store, open: (Day) -> Unit) = MaxType(1.15f) {
+private fun MonthGrid(month: Month, today: Day, store: Store, open: (Day) -> Unit) = MaxType(1.24f) { // seven columns have no more room
     // Sunday first, as wall calendars print it.
     val blanks = month.firstDay.weekday
     // Four, five or six weeks fill the same sheet, so a swipe does not move what is below.
     val weeks = (blanks + month.length + 6) / 7
     // An English name of a festival needs two lines.
-    val row = ((6 * (if (isChinese) 64f else 72f) - weeks * 2) / weeks).dp
+    val row = ((6 * (if (isChinese) 70f else 78f) * typeScale - weeks * 2) / weeks).dp
     Column(Modifier.padding(horizontal = 3.dp)) {
         WeekdayRow()
         Spacer(Modifier.height(4.dp))
@@ -92,7 +93,7 @@ private fun MonthGrid(month: Month, today: Day, store: Store, open: (Day) -> Uni
 @Composable
 fun WeekdayRow() = Row {
     for (i in 0..6) Box(Modifier.weight(1f), Alignment.Center) {
-        Song((Day(2023, 1, 1) + i).format("EEEEE", "EEE"), 14, color = if (i == 0) ink.inkRed else ink.inkBlack, shrinks = 0.6f) // a Sunday
+        Song((Day(2023, 1, 1) + i).format("EEEEE", "EEE"), 15, color = if (i == 0) ink.inkRed else ink.inkBlack, shrinks = 0.6f) // a Sunday
     }
 }
 
@@ -109,15 +110,15 @@ private fun MonthCell(day: Day, isToday: Boolean, store: Store, open: () -> Unit
         if (isToday) { frame(color, 1.5.dp, 1.dp); frame(color, 0.5.dp, (-1.5).dp) }
     }) {
         Column(Modifier.fillMaxWidth().padding(top = 1.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            Song("${day.day}", 25, color = color, printed = true, lines = 1)
+            Song("${day.day}", 26, color = color, lines = 1)
             val isSpecial = almanac.gridLabelIsSpecial
-            // One line or two, the dates stay in line.
-            Box(if (isChinese) Modifier else Modifier.height(26.dp)) {
-                Song(almanac.gridLabel, if (isSpecial && !isChinese) 10 else 12, if (isSpecial) Face.Black else Face.Regular, color = if (isSpecial) color else ink.inkSoft,
-                    align = TextAlign.Center, printed = true, lines = if (isChinese) 1 else 2, shrinks = 0.7f)
+            // One line or more, the dates stay in line.
+            Box(if (isChinese) Modifier else Modifier.height(29.dp * typeScale).padding(horizontal = 1.dp)) {
+                Song(almanac.gridLabel, if (isSpecial && !isChinese) 11 else 14, if (isSpecial) Face.Black else Face.Regular, color = if (isSpecial) color else ink.inkSoft,
+                    align = TextAlign.Center, lines = if (isChinese) 1 else 3, shrinks = 0.6f)
             }
             Row(horizontalArrangement = Arrangement.spacedBy(1.dp)) {
-                for (h in holidays) { val isWork = h.kind == Holiday.Kind.Work; Song(if (isWork) t("班", "W") else h.region.mark, 11, Face.Black, color = if (isWork) ink.inkBlack else ink.inkRed, printed = true, lines = 1) }
+                for (h in holidays) { val isWork = h.kind == Holiday.Kind.Work; Song(if (isWork) t("班", "W") else h.region.mark, 12.5f, Face.Black, color = if (isWork) ink.inkBlack else ink.inkRed, lines = 1) }
             }
         }
     }

@@ -4,12 +4,17 @@ import SwiftUI
 struct LeafBack: View {
     let day: Day
     let turnBack: () -> Void
+    @Environment(Store.self) private var store
 
     var body: some View {
         let a = Almanac.of(day), l = a.lunar
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
-                Text(a.lunarDate).song(isChinese ? 28 : 23, isChinese ? .brush : .black, relativeTo: .title2)
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(a.lunarDate).song(isChinese ? 28 : 23, isChinese ? .brush : .black, relativeTo: .title2)
+                    ForEach(notes(of: a, in: store.regions), id: \.self) { Text($0).song(17) }
+                }
+                .padding(.trailing, 52)
                 terms(t("宜", "Good for"), a.yi)
                 terms(t("忌", "Avoid"), a.ji)
 
@@ -80,7 +85,7 @@ struct LeafBack: View {
         VStack(alignment: .leading, spacing: 8) {
             Text(title).song(22, .brush, relativeTo: .title3)
             LazyVGrid(columns: [GridItem(.adaptive(minimum: isChinese ? 72 : 130), alignment: .topLeading)], alignment: .leading, spacing: 8) {
-                ForEach(terms, id: \.self) { Text(say($0)).song(17) }
+                ForEach(orNothing(terms), id: \.self) { Text(say($0)).song(17) }
             }
         }
     }

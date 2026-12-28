@@ -27,6 +27,7 @@ struct MonthScreen: View {
                     LazyHStack(alignment: .top, spacing: 0) {
                         ForEach(Month.all) { month in
                             MonthGrid(month: month, today: today, open: open)
+                                .dynamicTypeSize(...DynamicTypeSize.xxLarge)  // seven columns have no more room
                                 .containerRelativeFrame(.horizontal)
                         }
                     }
@@ -62,6 +63,7 @@ private struct MonthGrid: View {
     let today: Day
     let open: (Day) -> Void
     @Environment(Store.self) private var store
+    @TypeScale private var k
 
     var body: some View {
         // Sunday first, as wall calendars print it.
@@ -69,7 +71,7 @@ private struct MonthGrid: View {
         // Four, five or six weeks fill the same sheet, so a swipe does not move what is below.
         let weeks = (blanks + month.days.count + 6) / 7
         // An English name of a festival needs two lines.
-        let row = (6 * (isChinese ? 64.0 : 72) - Double(weeks) * 2) / Double(weeks)
+        let row = (6 * (isChinese ? 70.0 : 78) * k - Double(weeks) * 2) / Double(weeks)
         VStack(spacing: 4) {
             WeekdayRow()
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 0), count: 7), spacing: 2) {
@@ -83,7 +85,6 @@ private struct MonthGrid: View {
                 }
             }
         }
-        .dynamicTypeSize(...DynamicTypeSize.xLarge)
         .padding(.horizontal, 3)
     }
 }
@@ -94,7 +95,7 @@ struct WeekdayRow: View {
         HStack(spacing: 0) {
             ForEach(0..<7, id: \.self) { i in
                 Text((Day(2023, 1, 1) + i).text(.dateTime.weekday(isChinese ? .narrow : .abbreviated)))  // a Sunday
-                    .song(14)
+                    .song(15)
                     .lineLimit(1)
                     .minimumScaleFactor(0.6)
                     .foregroundStyle(i == 0 ? Color.inkRed : .inkBlack)
@@ -108,28 +109,32 @@ private struct MonthCell: View {
     let day: Day
     let isToday: Bool
     @Environment(Store.self) private var store
+    @TypeScale private var k
 
     var body: some View {
         let almanac = Almanac.of(day)
         let holidays = Holiday.on(day, in: store.regions)
         let ink = inkColor(day, store.regions)
         VStack(spacing: 0) {
-            Text(verbatim: "\(day.day)").font(.numeral(25)).foregroundStyle(ink)
+            Text(verbatim: "\(day.day)").font(.numeral(26 * k)).foregroundStyle(ink)
             Text(almanac.gridLabel)
-                .font(.printed(almanac.gridLabelIsSpecial && !isChinese ? 10 : 12, almanac.gridLabelIsSpecial ? .black : .regular))
+                .song(isChinese ? 14 : almanac.gridLabelIsSpecial ? 11 : 14, almanac.gridLabelIsSpecial ? .black : .regular)
                 .foregroundStyle(almanac.gridLabelIsSpecial ? ink : .inkSoft)
                 .multilineTextAlignment(.center)
-                .lineLimit(isChinese ? 1 : 2)
-                .minimumScaleFactor(0.7)
-                .frame(height: isChinese ? nil : 26, alignment: .top)  // one line or two, the dates stay in line
+                .lineLimit(isChinese ? 1 : 3)
+                .minimumScaleFactor(0.6)
+                .padding(.horizontal, 1)
+                .frame(height: isChinese ? nil : 29 * k, alignment: .top)  // one line or more, the dates stay in line
             HStack(spacing: 1) {
                 ForEach(holidays) { holiday in
                     Text(holiday.kind == .work ? t("班", "W") : holiday.region.mark)
                         .foregroundStyle(holiday.kind == .work ? Color.inkBlack : .inkRed)
                 }
             }
-            .font(.printed(11, .black))
-            .frame(height: 15)
+            .song(12.5, .black)
+            .lineLimit(1)
+            .minimumScaleFactor(0.7)
+            .frame(height: 16 * k)
         }
         .padding(.top, 3)
         .frame(maxWidth: .infinity, maxHeight: .infinity)

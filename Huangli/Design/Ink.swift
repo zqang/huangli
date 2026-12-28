@@ -111,7 +111,7 @@ extension View {
     func belowRail() -> some View { padding(.top, 28) }
 
     /// Small print: glosses, notes and captions.
-    func note() -> some View { song(14, .regular, relativeTo: .footnote) }
+    func note() -> some View { song(15, .regular, relativeTo: .footnote) }
 }
 
 /// A narrow first column with its content beside it. With very large text the two stack, so no word breaks in the narrow column.
@@ -163,4 +163,10 @@ struct Vertical: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(text)
     }
+}
+
+/// How much larger the text is than at the normal text size. A ScaledMetric is rounded to pixels, so 1 is too small to scale.
+@propertyWrapper struct TypeScale: DynamicProperty {
+    @ScaledMetric private var percent = 100.0
+    var wrappedValue: Double { percent / 100 }
 }

@@ -183,7 +183,7 @@ fun LeafStack(day: Day, store: Store, onDay: (Day) -> Unit, modifier: Modifier =
                     customActions = listOf(CustomAccessibilityAction(t("下一天", "Next day")) { tearOff(); true }, CustomAccessibilityAction(t("前一天", "Previous day")) { putBack(); true })
                 }
         ) { LeafFront(day, store) }
-        else Box(Modifier.graphicsLayer { rotationY = turn - 180; cameraDistance = 16f }) { LeafBack(day, ::turnOver) }
+        else Box(Modifier.graphicsLayer { rotationY = turn - 180; cameraDistance = 16f }) { LeafBack(day, store, ::turnOver) }
         if (isComingBack) Box(Modifier.clearAndSetSemantics {}.curl(back) {
             // 0 is rolled up past the top of the pad, 1 is back in place.
             val away = Offset(-size.width * 0.5f, -size.height * 2.3f)

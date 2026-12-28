@@ -14,6 +14,9 @@ fun t(zh: String, en: String) = if (isChinese) zh else en
 /** An almanac term in the language of the app. The app never shows two languages at the same time. */
 fun say(term: String) = if (isChinese) term else Glossary.english[term] ?: term
 
+/** Some days have no 宜 or no 忌. The page says so. */
+fun List<String>.orNothing() = ifEmpty { listOf(t("无", "Nothing")) }
+
 /** A pair of stem and branch. 丙午 is "Fire Horse" in English. */
 fun sayPillar(pair: String) = if (isChinese) pair else "${Element.ofStem(pair.take(1)).en} ${sayBranch(pair.takeLast(1))}"
 fun sayStem(stem: String) = if (isChinese) stem else "${if (stem in "甲丙戊庚壬") "Yang" else "Yin"} ${Element.ofStem(stem).en}"

@@ -43,7 +43,7 @@ import com.zqang.huangli.model.*
 
 /** The small print: everything the front has no room for, in text that follows the user's text size. */
 @Composable
-fun LeafBack(day: Day, turnBack: () -> Unit) = Inked(ink.inkBlack) {
+fun LeafBack(day: Day, store: Store, turnBack: () -> Unit) = Inked(ink.inkBlack) {
     val a = Almanac.of(day); val l = a.lunar
     Box(Modifier.fillMaxSize().paper(ink.paperBack)) {
         Column(
@@ -51,7 +51,10 @@ fun LeafBack(day: Day, turnBack: () -> Unit) = Inked(ink.inkBlack) {
                 .verticalScroll(rememberScrollState()).padding(horizontal = 12.dp, vertical = 14.dp),
             Arrangement.spacedBy(18.dp),
         ) {
-            Song(a.lunarDate, if (isChinese) 28 else 23, if (isChinese) Face.Brush else Face.Black, Modifier.padding(end = 48.dp))
+            Column(Modifier.padding(end = 52.dp), Arrangement.spacedBy(4.dp)) {
+                Song(a.lunarDate, if (isChinese) 28 else 23, if (isChinese) Face.Brush else Face.Black)
+                for (note in notesOf(a, store.regions)) Song(note)
+            }
             Terms(t("宜", "Good for"), a.yi)
             Terms(t("忌", "Avoid"), a.ji)
 
@@ -105,7 +108,7 @@ private fun Terms(title: String, terms: List<String>) = Column(verticalArrangeme
     BoxWithConstraints {
         val columns = (maxWidth / ((if (isChinese) 72 else 130).dp * LocalDensity.current.fontScale)).toInt().coerceAtLeast(1)
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            for (row in terms.chunked(columns)) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            for (row in terms.orNothing().chunked(columns)) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 for (term in row) Box(Modifier.weight(1f).semantics(mergeDescendants = true) {}) { Song(say(term)) }
                 repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
             }

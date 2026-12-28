@@ -64,7 +64,7 @@ fun Song(
 /** Small print: notes and captions. */
 @Composable
 fun Note(text: String, modifier: Modifier = Modifier, color: Color = ink.inkSoft, align: TextAlign = TextAlign.Unspecified) =
-    Song(text, 14, Face.Regular, modifier, color, align)
+    Song(text, 15, Face.Regular, modifier, color, align)
 
 /** The text here grows to [max] times its size and no more, because the layout would break. */
 @Composable
@@ -72,6 +72,14 @@ fun MaxType(max: Float, content: @Composable () -> Unit) {
     val d = LocalDensity.current
     CompositionLocalProvider(LocalDensity provides Density(d.density, d.fontScale.coerceAtMost(max)), content = content)
 }
+
+/** The text here has [scale] times its size, whatever the user's text size is. */
+@Composable
+fun SetType(scale: Float, content: @Composable () -> Unit) =
+    CompositionLocalProvider(LocalDensity provides Density(LocalDensity.current.density, scale), content = content)
+
+/** For the parts of a page that grow with its text. */
+val typeScale @Composable get() = LocalDensity.current.fontScale
 
 /** Rows change to columns at this text size. */
 val isLargeType @Composable get() = LocalDensity.current.fontScale >= 1.55f

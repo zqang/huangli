@@ -26,6 +26,9 @@ func t(_ zh: String, _ en: String) -> String { isChinese ? zh : en }
 /// An almanac term in the language of the app. The app never shows two languages at the same time.
 func say(_ term: String) -> String { isChinese ? term : Glossary.english[term] ?? term }
 
+/// Some days have no 宜 or no 忌. The page says so.
+func orNothing(_ terms: [String]) -> [String] { terms.isEmpty ? [t("无", "Nothing")] : terms }
+
 /// A pair of stem and branch. 丙午 is "Fire Horse" in English.
 func sayPillar(_ pair: String) -> String {
     guard !isChinese, let stem = pair.first, let branch = pair.last else { return pair }

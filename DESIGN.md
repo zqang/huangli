@@ -110,10 +110,10 @@ carry the rest.
 - On the iPhone these are Apple's own system fonts. iOS downloads the Chinese ones on first use. The silk covers the page until they
   are ready, for one second at most. With no network, the first start shows Apple's plain Chinese face.
 - `song(size, weight)` grows with the user's text size. **Use it by default.**
-- `Font.printed(size, weight)` has a fixed size. Use it only where the page is set like print: the front of a leaf,
-  slips, seals, the wheels.
+- `Font.printed(size, weight)` has a fixed size. Use it only for ornaments that cannot grow: the large lunar day, slips,
+  seals, the wheels.
 - Main sizes: lunar day up to 36 % of the page width, month number 72, day number 46, page titles 22 to 32, body 17,
-  notes 14, holiday letters in the month 11.
+  notes 15, small print on the leaf 14 or 15, holiday letters in the month 12.5.
 - Vertical Chinese uses `Vertical`: one character above the other, and columns from right to left.
 
 ## 6. Page geometry
@@ -229,11 +229,15 @@ The leaf still follows the finger.
 
 - Text sizes: running text follows the text size up to the largest setting. Rows change to columns when the text is very
   large.
-- Some parts stop sooner, because they would break: the month grid at xLarge, rollers at xxLarge, and the header, the
-  pillars and the slip of the chosen day at the first accessibility size.
-- Some parts have a fixed size, and the same facts are near them in text that grows: the front of a leaf (see its back),
-  the zodiac plate and the terms wheel (see the list below each). The four names at the lower edge show large when a
-  finger holds them.
+- Some parts stop sooner, because they would break: the front of a leaf at xxxLarge (xLarge on a short screen), the month
+  grid and rollers at xxLarge, and the header, the pillars and the slip of the chosen day at the first accessibility size.
+- **Large print.** With an accessibility text size the front of a leaf shows fewer facts in very large text: the date, the
+  lunar day, the festival or solar term, and the first terms of 宜 and 忌. The page says how many more terms the back has.
+  A short screen shows one note, and the smallest screens always use large print. Android starts it at font scale 1.55.
+- The back has every fact of the front, also the festivals and holidays, up to the largest text size.
+- A day with no 宜 or no 忌 says 无 ("Nothing").
+- Some parts have a fixed size, and the same facts are near them in text that grows: the zodiac plate and the terms wheel
+  (see the list below each). The four names at the lower edge show large when a finger holds them.
 - VoiceOver: a leaf reads as one element. Swipe up or down changes the day, and a double tap turns it. Rollers are
   adjustable. Stamps are switches. Materials and ornaments are silent.
 - Colour is never the only sign: holidays have a letter, lucky hours have 吉 or their times, relations have names.
